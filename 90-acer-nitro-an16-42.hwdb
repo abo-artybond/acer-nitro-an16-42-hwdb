@@ -1,0 +1,19 @@
+# Acer Nitro AN16-42 keyboard quirks
+#
+# AT keyboard (event3)
+# --------------------
+# FN+F8  (mic mute)     scan 0x66 fires KEY_F15 instead of KEY_MICMUTE
+# FN+F12 (KB backlight) scan 0xef fires a spurious side-effect key — suppressed
+#
+evdev:atkbd:dmi:*svnAcer:*pnNitroAN16-42*
+ KEYBOARD_KEY_66=micmute
+ KEYBOARD_KEY_ef=reserved
+
+# WMI hotkeys (event11)
+# ---------------------
+# FN+F6  (brightness up) scan 0x61 fires a redundant side-effect key — suppressed
+# FN+F10 (touchpad)      scan 0x214 always fires KEY_TOUCHPAD_OFF — fixed to toggle
+#
+evdev:input:b0019v0000p0000e0000*
+ KEYBOARD_KEY_61=reserved
+ KEYBOARD_KEY_214=touchpad_toggle
